@@ -1,0 +1,1604 @@
+{
+ "schema": 1,
+ "start": "2027-01-04",
+ "end": "2027-12-31",
+ "timezone": "Asia/Kolkata",
+ "rules": {
+  "goodDayTicks": 6,
+  "busyDayTicks": 3,
+  "runBreaksAfterMissedDays": 2,
+  "minKcalLevel": 2000
+ },
+ "busyDay": [
+  {
+   "id": "b-move",
+   "at": "07:30",
+   "min": 10,
+   "title": "Move for 10 minutes",
+   "sub": "A walk counts"
+  },
+  {
+   "id": "b-food",
+   "at": "12:00",
+   "min": 5,
+   "title": "Protein at every meal",
+   "sub": "Eggs, paneer, curd, soya or whey"
+  },
+  {
+   "id": "b-learn",
+   "at": "21:00",
+   "min": 30,
+   "title": "One problem, 30 minutes",
+   "sub": "Any time today",
+   "studyMin": 30,
+   "weekendTitle": "Learn for 20 minutes",
+   "weekendMin": 20
+  }
+ ],
+ "lastReminder": {
+  "at": "22:30",
+  "title": "Phone away. Sleep by 23:30"
+ },
+ "stepGoals": [
+  {
+   "from": "2027-01-04",
+   "steps": 6000
+  },
+  {
+   "from": "2027-01-11",
+   "steps": 7000
+  },
+  {
+   "from": "2027-02-01",
+   "steps": 8000
+  },
+  {
+   "from": "2027-03-01",
+   "steps": 9000
+  },
+  {
+   "from": "2027-03-29",
+   "steps": 10000
+  }
+ ],
+ "weeklyTargets": {
+  "untilJune30": {
+   "goodDays": 6,
+   "strength": 3,
+   "stepDays": 6,
+   "studyHours": 11,
+   "dsa": 4,
+   "sql": 2
+  },
+  "afterJune30": {
+   "goodDays": 5,
+   "strength": 3,
+   "stepDays": 5,
+   "studyHours": 5,
+   "dsa": 2,
+   "sql": 0
+  }
+ },
+ "quarters": [
+  {
+   "id": "q1",
+   "title": "Quarter 1: build the base",
+   "start": "2027-01-04",
+   "end": "2027-03-31",
+   "dsaTotalByEnd": 46,
+   "sqlTotalByEnd": 24,
+   "goodDays": 70,
+   "strengthSessions": 35,
+   "mustFinish": [
+    {
+     "id": "q1-cv",
+     "title": "Resume v1, GitHub and LinkedIn done"
+    },
+    {
+     "id": "q1-story",
+     "title": "7 interview stories written"
+    },
+    {
+     "id": "q1-kag",
+     "title": "Kaggle AI Evaluation course finished"
+    },
+    {
+     "id": "q1-dash",
+     "title": "Fleet dashboard live on Vercel"
+    },
+    {
+     "id": "q1-api",
+     "title": "Fleet API with Redis and a queue working"
+    },
+    {
+     "id": "q1-squat",
+     "title": "60-second squat hold"
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "title": "Quarter 2: become job-ready",
+   "start": "2027-04-01",
+   "end": "2027-06-30",
+   "dsaTotalByEnd": 100,
+   "sqlTotalByEnd": 50,
+   "goodDays": 76,
+   "strengthSessions": 39,
+   "mustFinish": [
+    {
+     "id": "q2-ai",
+     "title": "AI assistant in the fleet app, demo GIF in the README"
+    },
+    {
+     "id": "q2-rag",
+     "title": "Document search with citations, 30-question eval in CI"
+    },
+    {
+     "id": "q2-mcp",
+     "title": "MCP server and 2 Agent Skills on GitHub"
+    },
+    {
+     "id": "q2-cv",
+     "title": "Resume v2 and LinkedIn with the project"
+    },
+    {
+     "id": "q2-des",
+     "title": "8 system designs, each done twice on Friday evenings"
+    },
+    {
+     "id": "q2-mock",
+     "title": "2 mock interviews done"
+    },
+    {
+     "id": "q2-app",
+     "title": "10 test applications sent, from mid-June"
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "title": "Quarter 3: make the switch",
+   "start": "2027-07-01",
+   "end": "2027-09-30",
+   "dsaTotalByEnd": 124,
+   "sqlTotalByEnd": 50,
+   "goodDays": 66,
+   "strengthSessions": 36,
+   "mustFinish": [
+    {
+     "id": "q3-app",
+     "title": "30 applications and 10 referral requests in July"
+    },
+    {
+     "id": "q3-int",
+     "title": "Interviews running, gaps fixed"
+    },
+    {
+     "id": "q3-offer",
+     "title": "Signed offer at my target pay or more"
+    },
+    {
+     "id": "q3-res",
+     "title": "Resigned only after signing"
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "title": "Quarter 4: settle and keep the habit",
+   "start": "2027-10-01",
+   "end": "2027-12-31",
+   "dsaTotalByEnd": 136,
+   "sqlTotalByEnd": 50,
+   "goodDays": 66,
+   "strengthSessions": 36,
+   "mustFinish": [
+    {
+     "id": "q4-join",
+     "title": "Joined the new company"
+    },
+    {
+     "id": "q4-gym",
+     "title": "Gym and wake time fixed in the first week there"
+    },
+    {
+     "id": "q4-next",
+     "title": "2028 targets written"
+    }
+   ]
+  }
+ ],
+ "interviewStories": [
+  "a production incident",
+  "the Next.js 14 to 15 upgrade",
+  "the CMS and paywall integration",
+  "a NestJS API",
+  "the design system",
+  "a deployment problem",
+  "an unclear requirement"
+ ],
+ "systemDesigns": [
+  "URL shortener",
+  "rate limiter",
+  "notification system",
+  "chat",
+  "news feed",
+  "payment flow",
+  "RAG chatbot at scale",
+  "file upload"
+ ],
+ "sundayPrep": [
+  "Open Goals. See which week targets you hit and pick one thing to fix",
+  "Buy the shopping list below",
+  "Soak chana and green gram, strain the curd, portion paneer and chicken",
+  "Gym clothes and shoes ready for three sessions",
+  "Open the week’s study topic and bookmark one source",
+  "Money check: what is due this week, what was unplanned",
+  "Agree the week’s timings with the family"
+ ],
+ "workouts": {
+  "A": {
+   "title": "Gym A",
+   "steps": [
+    "5 min bike",
+    "Leg press 3×10, from 40 kg",
+    "Box squat to bench 3×10, bodyweight first",
+    "Lat pulldown 3×10, 55 kg",
+    "Machine chest press, neutral grip 3×10, light",
+    "Chest-supported row 3×12, 10 kg",
+    "Face pull 3×15, 30 kg",
+    "Dead bug 3×8 a side",
+    "Farmer carry 3×30 m, 15 kg each hand",
+    "10 min incline walk"
+   ]
+  },
+  "B": {
+   "title": "Gym B",
+   "steps": [
+    "5 min bike",
+    "Dumbbell Romanian deadlift 3×10, 10 kg each",
+    "Step-up to low box 3×8 a leg",
+    "Seated cable row 3×12",
+    "Landmine or neutral dumbbell press 3×10, pain-free range",
+    "Lateral raise 3×15, 5 kg",
+    "Hammer curl 2×12, 7.5 kg",
+    "Triceps pushdown 2×12",
+    "Bird dog 3×8 a side",
+    "Calf raise 3×15",
+    "10 min incline walk"
+   ]
+  },
+  "H": {
+   "title": "Home strength",
+   "steps": [
+    "Chair squat 3×10",
+    "Glute bridge 3×12",
+    "Push-up on table edge 3×10",
+    "Dead bug 3×8 a side",
+    "Bird dog 3×8 a side",
+    "Supported deep squat hold 4×30 s"
+   ]
+  },
+  "C": {
+   "title": "Cardio, 35 min",
+   "steps": [
+    "Brisk walk or cycle at a pace where you can still talk",
+    "5 min calf and hip flexor stretch"
+   ]
+  },
+  "R": {
+   "title": "Family walk, 30 min",
+   "steps": [
+    "Easy walk with the family",
+    "10 min mobility"
+   ]
+  }
+ },
+ "defaultMealLevel": 2300,
+ "drinksIncludedInDayTotals": {
+  "kcal": 211,
+  "proteinG": 11
+ },
+ "meals": {
+  "sun.m1": [
+   {
+    "level": 2300,
+    "summary": "4 idli, 4 eggs, sambar",
+    "items": [
+     "4 idli",
+     "4 eggs",
+     "Sambar, 150 ml"
+    ],
+    "kcal": 598,
+    "proteinG": 38
+   },
+   {
+    "level": 2150,
+    "summary": "3 idli, 4 eggs, sambar",
+    "items": [
+     "3 idli",
+     "4 eggs",
+     "Sambar, 150 ml"
+    ],
+    "kcal": 543,
+    "proteinG": 36
+   },
+   {
+    "level": 2000,
+    "summary": "3 idli, 4 eggs, sambar",
+    "items": [
+     "3 idli",
+     "4 eggs",
+     "Sambar, 150 ml"
+    ],
+    "kcal": 543,
+    "proteinG": 36
+   }
+  ],
+  "sun.m2": [
+   {
+    "level": 2300,
+    "summary": "Chicken, 150 g rice, poriyal, strained curd",
+    "items": [
+     "200 g raw chicken breast, 150 g cooked",
+     "150 g cooked rice",
+     "Vegetable poriyal, 100 g, 1 tsp oil",
+     "2 tsp cooking oil",
+     "100 g strained curd (Greek yogurt)"
+    ],
+    "kcal": 698,
+    "proteinG": 60
+   },
+   {
+    "level": 2150,
+    "summary": "Chicken, 125 g rice, poriyal, strained curd",
+    "items": [
+     "200 g raw chicken breast, 150 g cooked",
+     "125 g cooked rice",
+     "Vegetable poriyal, 100 g, 1 tsp oil",
+     "2 tsp cooking oil",
+     "100 g strained curd (Greek yogurt)"
+    ],
+    "kcal": 666,
+    "proteinG": 59
+   },
+   {
+    "level": 2000,
+    "summary": "Chicken, 100 g rice, poriyal, strained curd",
+    "items": [
+     "200 g raw chicken breast, 150 g cooked",
+     "100 g cooked rice",
+     "Vegetable poriyal, 100 g, 1 tsp oil",
+     "1 tsp cooking oil",
+     "100 g strained curd (Greek yogurt)"
+    ],
+    "kcal": 589,
+    "proteinG": 59
+   }
+  ],
+  "sun.snack": [
+   {
+    "level": 2300,
+    "summary": "Whey, fruit, peanuts",
+    "items": [
+     "1 scoop whey in water",
+     "1 fruit, about 150 g",
+     "10 g peanuts"
+    ],
+    "kcal": 277,
+    "proteinG": 28
+   },
+   {
+    "level": 2150,
+    "summary": "Whey, fruit, peanuts",
+    "items": [
+     "1 scoop whey in water",
+     "1 fruit, about 150 g",
+     "10 g peanuts"
+    ],
+    "kcal": 277,
+    "proteinG": 28
+   },
+   {
+    "level": 2000,
+    "summary": "Whey, fruit, peanuts",
+    "items": [
+     "1 scoop whey in water",
+     "1 fruit, about 150 g",
+     "5 g peanuts"
+    ],
+    "kcal": 249,
+    "proteinG": 27
+   }
+  ],
+  "sun.m3": [
+   {
+    "level": 2300,
+    "summary": "3 chapati, green gram, poriyal",
+    "items": [
+     "3 chapati, 30 g flour each",
+     "40 g raw green gram, about 100 g boiled",
+     "Vegetable poriyal, 100 g, 1 tsp oil"
+    ],
+    "kcal": 533,
+    "proteinG": 22
+   },
+   {
+    "level": 2150,
+    "summary": "2 chapati, green gram, poriyal",
+    "items": [
+     "2 chapati, 30 g flour each",
+     "40 g raw green gram, about 100 g boiled",
+     "Vegetable poriyal, 100 g, 1 tsp oil"
+    ],
+    "kcal": 428,
+    "proteinG": 18
+   },
+   {
+    "level": 2000,
+    "summary": "2 chapati, green gram, poriyal",
+    "items": [
+     "2 chapati, 30 g flour each",
+     "40 g raw green gram, about 100 g boiled",
+     "Vegetable poriyal, 100 g, 1 tsp oil"
+    ],
+    "kcal": 428,
+    "proteinG": 18
+   }
+  ],
+  "mon.m1": [
+   {
+    "level": 2300,
+    "summary": "2 dosa, 4 eggs, sambar",
+    "items": [
+     "2 dosa, little oil",
+     "4 eggs",
+     "Sambar, 150 ml"
+    ],
+    "kcal": 648,
+    "proteinG": 37
+   },
+   {
+    "level": 2150,
+    "summary": "2 dosa, 4 eggs, sambar",
+    "items": [
+     "2 dosa, little oil",
+     "4 eggs",
+     "Sambar, 150 ml"
+    ],
+    "kcal": 648,
+    "proteinG": 37
+   },
+   {
+    "level": 2000,
+    "summary": "1 dosa, 4 eggs, sambar, whey",
+    "items": [
+     "1 dosa, little oil",
+     "4 eggs",
+     "Sambar, 150 ml",
+     "1 scoop whey in water"
+    ],
+    "kcal": 653,
+    "proteinG": 58
+   }
+  ],
+  "mon.m2": [
+   {
+    "level": 2300,
+    "summary": "Green gram, 75 g rice, poriyal, strained curd",
+    "items": [
+     "80 g raw green gram, about 190 g boiled",
+     "75 g cooked rice",
+     "Vegetable poriyal, 100 g, 1 tsp oil",
+     "1 tsp cooking oil",
+     "100 g strained curd (Greek yogurt)"
+    ],
+    "kcal": 593,
+    "proteinG": 31
+   },
+   {
+    "level": 2150,
+    "summary": "Green gram, 60 g rice, poriyal, strained curd",
+    "items": [
+     "70 g raw green gram, about 170 g boiled",
+     "60 g cooked rice",
+     "Vegetable poriyal, 100 g, 1 tsp oil",
+     "1 tsp cooking oil",
+     "100 g strained curd (Greek yogurt)"
+    ],
+    "kcal": 539,
+    "proteinG": 29
+   },
+   {
+    "level": 2000,
+    "summary": "Green gram, 50 g rice, poriyal, strained curd",
+    "items": [
+     "70 g raw green gram, about 170 g boiled",
+     "50 g cooked rice",
+     "Vegetable poriyal, 100 g, 1 tsp oil",
+     "1 tsp cooking oil",
+     "100 g strained curd (Greek yogurt)"
+    ],
+    "kcal": 526,
+    "proteinG": 28
+   }
+  ],
+  "mon.snack": [
+   {
+    "level": 2300,
+    "summary": "Whey, fruit",
+    "items": [
+     "1 scoop whey in water",
+     "1 fruit, about 150 g"
+    ],
+    "kcal": 220,
+    "proteinG": 26
+   },
+   {
+    "level": 2150,
+    "summary": "Whey, fruit",
+    "items": [
+     "1 scoop whey in water",
+     "1 fruit, about 150 g"
+    ],
+    "kcal": 220,
+    "proteinG": 26
+   },
+   {
+    "level": 2000,
+    "summary": "Whey, fruit",
+    "items": [
+     "1 scoop whey in water",
+     "1 fruit, about 150 g"
+    ],
+    "kcal": 220,
+    "proteinG": 26
+   }
+  ],
+  "mon.m3": [
+   {
+    "level": 2300,
+    "summary": "2 chapati, paneer, salad, strained curd",
+    "items": [
+     "2 chapati, 30 g flour each",
+     "100 g paneer",
+     "Salad: cucumber, onion, tomato",
+     "1 tsp cooking oil",
+     "100 g strained curd (Greek yogurt)"
+    ],
+    "kcal": 654,
+    "proteinG": 35
+   },
+   {
+    "level": 2150,
+    "summary": "1 chapati, paneer, salad, strained curd",
+    "items": [
+     "1 chapati, 30 g flour each",
+     "100 g paneer",
+     "Salad: cucumber, onion, tomato",
+     "1 tsp cooking oil",
+     "100 g strained curd (Greek yogurt)"
+    ],
+    "kcal": 549,
+    "proteinG": 32
+   },
+   {
+    "level": 2000,
+    "summary": "Paneer, salad, strained curd",
+    "items": [
+     "100 g paneer",
+     "Salad: cucumber, onion, tomato",
+     "1 tsp cooking oil",
+     "100 g strained curd (Greek yogurt)"
+    ],
+    "kcal": 444,
+    "proteinG": 28
+   }
+  ],
+  "tue.m1": [
+   {
+    "level": 2300,
+    "summary": "Oats, milk, whey, strained curd",
+    "items": [
+     "40 g oats",
+     "100 ml milk",
+     "1 scoop whey in water",
+     "100 g strained curd (Greek yogurt)"
+    ],
+    "kcal": 453,
+    "proteinG": 43
+   },
+   {
+    "level": 2150,
+    "summary": "Oats, milk, whey, strained curd",
+    "items": [
+     "40 g oats",
+     "100 ml milk",
+     "1 scoop whey in water",
+     "100 g strained curd (Greek yogurt)"
+    ],
+    "kcal": 453,
+    "proteinG": 43
+   },
+   {
+    "level": 2000,
+    "summary": "Oats, milk, whey, strained curd",
+    "items": [
+     "40 g oats",
+     "100 ml milk",
+     "1 scoop whey in water",
+     "100 g strained curd (Greek yogurt)"
+    ],
+    "kcal": 453,
+    "proteinG": 43
+   }
+  ],
+  "tue.m2": [
+   {
+    "level": 2300,
+    "summary": "Soya chunks, 125 g rice, sambar, poriyal",
+    "items": [
+     "50 g dry soya chunks, about 210 g boiled",
+     "125 g cooked rice",
+     "Sambar, 150 ml",
+     "Vegetable poriyal, 100 g, 1 tsp oil",
+     "2 tsp cooking oil"
+    ],
+    "kcal": 593,
+    "proteinG": 36
+   },
+   {
+    "level": 2150,
+    "summary": "Soya chunks, 125 g rice, sambar, poriyal",
+    "items": [
+     "50 g dry soya chunks, about 210 g boiled",
+     "125 g cooked rice",
+     "Sambar, 150 ml",
+     "Vegetable poriyal, 100 g, 1 tsp oil",
+     "2 tsp cooking oil"
+    ],
+    "kcal": 593,
+    "proteinG": 36
+   },
+   {
+    "level": 2000,
+    "summary": "Soya chunks, 125 g rice, sambar, poriyal",
+    "items": [
+     "50 g dry soya chunks, about 210 g boiled",
+     "125 g cooked rice",
+     "Sambar, 150 ml",
+     "Vegetable poriyal, 100 g, 1 tsp oil",
+     "2 tsp cooking oil"
+    ],
+    "kcal": 593,
+    "proteinG": 36
+   }
+  ],
+  "tue.snack": [
+   {
+    "level": 2300,
+    "summary": "Whey, fruit",
+    "items": [
+     "1 scoop whey in water",
+     "1 fruit, about 150 g"
+    ],
+    "kcal": 220,
+    "proteinG": 26
+   },
+   {
+    "level": 2150,
+    "summary": "Whey, fruit",
+    "items": [
+     "1 scoop whey in water",
+     "1 fruit, about 150 g"
+    ],
+    "kcal": 220,
+    "proteinG": 26
+   },
+   {
+    "level": 2000,
+    "summary": "Whey, fruit",
+    "items": [
+     "1 scoop whey in water",
+     "1 fruit, about 150 g"
+    ],
+    "kcal": 220,
+    "proteinG": 26
+   }
+  ],
+  "tue.m3": [
+   {
+    "level": 2300,
+    "summary": "2 chapati, chana, salad, strained curd",
+    "items": [
+     "2 chapati, 30 g flour each",
+     "50 g raw chana, about 130 g boiled",
+     "Salad: cucumber, onion, tomato",
+     "1 tsp cooking oil",
+     "100 g strained curd (Greek yogurt)"
+    ],
+    "kcal": 554,
+    "proteinG": 27
+   },
+   {
+    "level": 2150,
+    "summary": "2 chapati, chana, salad, strained curd",
+    "items": [
+     "2 chapati, 30 g flour each",
+     "50 g raw chana, about 130 g boiled",
+     "Salad: cucumber, onion, tomato",
+     "1 tsp cooking oil",
+     "100 g strained curd (Greek yogurt)"
+    ],
+    "kcal": 554,
+    "proteinG": 27
+   },
+   {
+    "level": 2000,
+    "summary": "2 chapati, chana, salad, strained curd",
+    "items": [
+     "2 chapati, 30 g flour each",
+     "50 g raw chana, about 130 g boiled",
+     "Salad: cucumber, onion, tomato",
+     "1 tsp cooking oil",
+     "100 g strained curd (Greek yogurt)"
+    ],
+    "kcal": 554,
+    "proteinG": 27
+   }
+  ],
+  "wed.m1": [
+   {
+    "level": 2300,
+    "summary": "2 dosa, 4 eggs, sambar",
+    "items": [
+     "2 dosa, little oil",
+     "4 eggs",
+     "Sambar, 150 ml"
+    ],
+    "kcal": 648,
+    "proteinG": 37
+   },
+   {
+    "level": 2150,
+    "summary": "2 dosa, 4 eggs, sambar",
+    "items": [
+     "2 dosa, little oil",
+     "4 eggs",
+     "Sambar, 150 ml"
+    ],
+    "kcal": 648,
+    "proteinG": 37
+   },
+   {
+    "level": 2000,
+    "summary": "1 dosa, 4 eggs, sambar",
+    "items": [
+     "1 dosa, little oil",
+     "4 eggs",
+     "Sambar, 150 ml"
+    ],
+    "kcal": 513,
+    "proteinG": 33
+   }
+  ],
+  "wed.m2": [
+   {
+    "level": 2300,
+    "summary": "Chicken, 110 g rice, poriyal, strained curd",
+    "items": [
+     "200 g raw chicken breast, 150 g cooked",
+     "110 g cooked rice",
+     "Vegetable poriyal, 100 g, 1 tsp oil",
+     "2 tsp cooking oil",
+     "100 g strained curd (Greek yogurt)"
+    ],
+    "kcal": 646,
+    "proteinG": 59
+   },
+   {
+    "level": 2150,
+    "summary": "Chicken, 90 g rice, poriyal, strained curd",
+    "items": [
+     "200 g raw chicken breast, 150 g cooked",
+     "90 g cooked rice",
+     "Vegetable poriyal, 100 g, 1 tsp oil",
+     "2 tsp cooking oil",
+     "100 g strained curd (Greek yogurt)"
+    ],
+    "kcal": 620,
+    "proteinG": 58
+   },
+   {
+    "level": 2000,
+    "summary": "Chicken, 85 g rice, poriyal, strained curd",
+    "items": [
+     "200 g raw chicken breast, 150 g cooked",
+     "85 g cooked rice",
+     "Vegetable poriyal, 100 g, 1 tsp oil",
+     "2 tsp cooking oil",
+     "100 g strained curd (Greek yogurt)"
+    ],
+    "kcal": 614,
+    "proteinG": 58
+   }
+  ],
+  "wed.snack": [
+   {
+    "level": 2300,
+    "summary": "Whey, fruit",
+    "items": [
+     "1 scoop whey in water",
+     "1 fruit, about 150 g"
+    ],
+    "kcal": 220,
+    "proteinG": 26
+   },
+   {
+    "level": 2150,
+    "summary": "Whey, fruit",
+    "items": [
+     "1 scoop whey in water",
+     "1 fruit, about 150 g"
+    ],
+    "kcal": 220,
+    "proteinG": 26
+   },
+   {
+    "level": 2000,
+    "summary": "Whey, fruit",
+    "items": [
+     "1 scoop whey in water",
+     "1 fruit, about 150 g"
+    ],
+    "kcal": 220,
+    "proteinG": 26
+   }
+  ],
+  "wed.m3": [
+   {
+    "level": 2300,
+    "summary": "3 chapati, green gram, poriyal",
+    "items": [
+     "3 chapati, 30 g flour each",
+     "50 g raw green gram, about 120 g boiled",
+     "Vegetable poriyal, 100 g, 1 tsp oil"
+    ],
+    "kcal": 568,
+    "proteinG": 24
+   },
+   {
+    "level": 2150,
+    "summary": "2 chapati, green gram, poriyal",
+    "items": [
+     "2 chapati, 30 g flour each",
+     "40 g raw green gram, about 100 g boiled",
+     "Vegetable poriyal, 100 g, 1 tsp oil"
+    ],
+    "kcal": 428,
+    "proteinG": 18
+   },
+   {
+    "level": 2000,
+    "summary": "2 chapati, green gram, poriyal",
+    "items": [
+     "2 chapati, 30 g flour each",
+     "45 g raw green gram, about 110 g boiled",
+     "Vegetable poriyal, 100 g, 1 tsp oil"
+    ],
+    "kcal": 445,
+    "proteinG": 20
+   }
+  ],
+  "thu.m1": [
+   {
+    "level": 2300,
+    "summary": "4 idli, 4 eggs, sambar",
+    "items": [
+     "4 idli",
+     "4 eggs",
+     "Sambar, 150 ml"
+    ],
+    "kcal": 598,
+    "proteinG": 38
+   },
+   {
+    "level": 2150,
+    "summary": "3 idli, 4 eggs, sambar",
+    "items": [
+     "3 idli",
+     "4 eggs",
+     "Sambar, 150 ml"
+    ],
+    "kcal": 543,
+    "proteinG": 36
+   },
+   {
+    "level": 2000,
+    "summary": "2 idli, 4 eggs, sambar, whey",
+    "items": [
+     "2 idli",
+     "4 eggs",
+     "Sambar, 150 ml",
+     "1 scoop whey in water"
+    ],
+    "kcal": 628,
+    "proteinG": 59
+   }
+  ],
+  "thu.m2": [
+   {
+    "level": 2300,
+    "summary": "Chana, 75 g rice, poriyal, strained curd",
+    "items": [
+     "80 g raw chana, about 210 g boiled",
+     "75 g cooked rice",
+     "Vegetable poriyal, 100 g, 1 tsp oil",
+     "2 tsp cooking oil",
+     "100 g strained curd (Greek yogurt)"
+    ],
+    "kcal": 649,
+    "proteinG": 29
+   },
+   {
+    "level": 2150,
+    "summary": "Chana, 50 g rice, poriyal, strained curd",
+    "items": [
+     "70 g raw chana, about 180 g boiled",
+     "50 g cooked rice",
+     "Vegetable poriyal, 100 g, 1 tsp oil",
+     "1 tsp cooking oil",
+     "100 g strained curd (Greek yogurt)"
+    ],
+    "kcal": 536,
+    "proteinG": 26
+   },
+   {
+    "level": 2000,
+    "summary": "Chana, 65 g rice, poriyal, strained curd",
+    "items": [
+     "70 g raw chana, about 180 g boiled",
+     "65 g cooked rice",
+     "Vegetable poriyal, 100 g, 1 tsp oil",
+     "1 tsp cooking oil",
+     "100 g strained curd (Greek yogurt)"
+    ],
+    "kcal": 556,
+    "proteinG": 27
+   }
+  ],
+  "thu.snack": [
+   {
+    "level": 2300,
+    "summary": "Whey, fruit",
+    "items": [
+     "1 scoop whey in water",
+     "1 fruit, about 150 g"
+    ],
+    "kcal": 220,
+    "proteinG": 26
+   },
+   {
+    "level": 2150,
+    "summary": "Whey, fruit",
+    "items": [
+     "1 scoop whey in water",
+     "1 fruit, about 150 g"
+    ],
+    "kcal": 220,
+    "proteinG": 26
+   },
+   {
+    "level": 2000,
+    "summary": "Whey, fruit",
+    "items": [
+     "1 scoop whey in water",
+     "1 fruit, about 150 g"
+    ],
+    "kcal": 220,
+    "proteinG": 26
+   }
+  ],
+  "thu.m3": [
+   {
+    "level": 2300,
+    "summary": "2 chapati, paneer, salad, strained curd",
+    "items": [
+     "2 chapati, 30 g flour each",
+     "100 g paneer",
+     "Salad: cucumber, onion, tomato",
+     "1 tsp cooking oil",
+     "100 g strained curd (Greek yogurt)"
+    ],
+    "kcal": 654,
+    "proteinG": 35
+   },
+   {
+    "level": 2150,
+    "summary": "2 chapati, paneer, salad, strained curd",
+    "items": [
+     "2 chapati, 30 g flour each",
+     "100 g paneer",
+     "Salad: cucumber, onion, tomato",
+     "1 tsp cooking oil",
+     "100 g strained curd (Greek yogurt)"
+    ],
+    "kcal": 654,
+    "proteinG": 35
+   },
+   {
+    "level": 2000,
+    "summary": "Paneer, salad, strained curd",
+    "items": [
+     "100 g paneer",
+     "Salad: cucumber, onion, tomato",
+     "1 tsp cooking oil",
+     "100 g strained curd (Greek yogurt)"
+    ],
+    "kcal": 444,
+    "proteinG": 28
+   }
+  ],
+  "fri.m1": [
+   {
+    "level": 2300,
+    "summary": "Oats, milk, whey, strained curd, peanuts",
+    "items": [
+     "50 g oats",
+     "100 ml milk",
+     "1 scoop whey in water",
+     "100 g strained curd (Greek yogurt)",
+     "15 g peanuts"
+    ],
+    "kcal": 578,
+    "proteinG": 48
+   },
+   {
+    "level": 2150,
+    "summary": "Oats, milk, whey, strained curd, peanuts",
+    "items": [
+     "40 g oats",
+     "100 ml milk",
+     "1 scoop whey in water",
+     "100 g strained curd (Greek yogurt)",
+     "15 g peanuts"
+    ],
+    "kcal": 539,
+    "proteinG": 47
+   },
+   {
+    "level": 2000,
+    "summary": "Oats, milk, whey, strained curd",
+    "items": [
+     "40 g oats",
+     "100 ml milk",
+     "1 scoop whey in water",
+     "100 g strained curd (Greek yogurt)"
+    ],
+    "kcal": 453,
+    "proteinG": 43
+   }
+  ],
+  "fri.m2": [
+   {
+    "level": 2300,
+    "summary": "Paneer, 85 g rice, sambar, poriyal",
+    "items": [
+     "100 g paneer",
+     "85 g cooked rice",
+     "Sambar, 150 ml",
+     "Vegetable poriyal, 100 g, 1 tsp oil",
+     "1 tsp cooking oil"
+    ],
+    "kcal": 605,
+    "proteinG": 27
+   },
+   {
+    "level": 2150,
+    "summary": "Paneer, 85 g rice, sambar, poriyal",
+    "items": [
+     "100 g paneer",
+     "85 g cooked rice",
+     "Sambar, 150 ml",
+     "Vegetable poriyal, 100 g, 1 tsp oil",
+     "1 tsp cooking oil"
+    ],
+    "kcal": 605,
+    "proteinG": 27
+   },
+   {
+    "level": 2000,
+    "summary": "Paneer, 60 g rice, sambar, poriyal",
+    "items": [
+     "100 g paneer",
+     "60 g cooked rice",
+     "Sambar, 150 ml",
+     "Vegetable poriyal, 100 g, 1 tsp oil",
+     "1 tsp cooking oil"
+    ],
+    "kcal": 572,
+    "proteinG": 26
+   }
+  ],
+  "fri.snack": [
+   {
+    "level": 2300,
+    "summary": "Whey, fruit",
+    "items": [
+     "1 scoop whey in water",
+     "1 fruit, about 150 g"
+    ],
+    "kcal": 220,
+    "proteinG": 26
+   },
+   {
+    "level": 2150,
+    "summary": "Whey, fruit",
+    "items": [
+     "1 scoop whey in water",
+     "1 fruit, about 150 g"
+    ],
+    "kcal": 220,
+    "proteinG": 26
+   },
+   {
+    "level": 2000,
+    "summary": "Whey, fruit",
+    "items": [
+     "1 scoop whey in water",
+     "1 fruit, about 150 g"
+    ],
+    "kcal": 220,
+    "proteinG": 26
+   }
+  ],
+  "fri.m3": [
+   {
+    "level": 2300,
+    "summary": "3 chapati, green gram, salad, strained curd",
+    "items": [
+     "3 chapati, 30 g flour each",
+     "60 g raw green gram, about 140 g boiled",
+     "1 tsp cooking oil",
+     "Salad: cucumber, onion, tomato",
+     "100 g strained curd (Greek yogurt)"
+    ],
+    "kcal": 686,
+    "proteinG": 35
+   },
+   {
+    "level": 2150,
+    "summary": "2 chapati, green gram, salad, strained curd",
+    "items": [
+     "2 chapati, 30 g flour each",
+     "60 g raw green gram, about 140 g boiled",
+     "1 tsp cooking oil",
+     "Salad: cucumber, onion, tomato",
+     "100 g strained curd (Greek yogurt)"
+    ],
+    "kcal": 581,
+    "proteinG": 31
+   },
+   {
+    "level": 2000,
+    "summary": "2 chapati, green gram, salad, strained curd",
+    "items": [
+     "2 chapati, 30 g flour each",
+     "50 g raw green gram, about 120 g boiled",
+     "1 tsp cooking oil",
+     "Salad: cucumber, onion, tomato",
+     "100 g strained curd (Greek yogurt)"
+    ],
+    "kcal": 547,
+    "proteinG": 29
+   }
+  ],
+  "sat.m1": [
+   {
+    "level": 2300,
+    "summary": "2 dosa, 4 eggs, sambar",
+    "items": [
+     "2 dosa, little oil",
+     "4 eggs",
+     "Sambar, 150 ml"
+    ],
+    "kcal": 648,
+    "proteinG": 37
+   },
+   {
+    "level": 2150,
+    "summary": "1 dosa, 4 eggs, sambar",
+    "items": [
+     "1 dosa, little oil",
+     "4 eggs",
+     "Sambar, 150 ml"
+    ],
+    "kcal": 513,
+    "proteinG": 33
+   },
+   {
+    "level": 2000,
+    "summary": "4 eggs, sambar, whey",
+    "items": [
+     "4 eggs",
+     "Sambar, 150 ml",
+     "1 scoop whey in water"
+    ],
+    "kcal": 518,
+    "proteinG": 55
+   }
+  ],
+  "sat.m2": [
+   {
+    "level": 2300,
+    "summary": "Paneer, 85 g rice, poriyal, strained curd",
+    "items": [
+     "100 g paneer",
+     "85 g cooked rice",
+     "Vegetable poriyal, 100 g, 1 tsp oil",
+     "1 tsp cooking oil",
+     "100 g strained curd (Greek yogurt)"
+    ],
+    "kcal": 610,
+    "proteinG": 31
+   },
+   {
+    "level": 2150,
+    "summary": "Paneer, 70 g rice, poriyal, strained curd",
+    "items": [
+     "100 g paneer",
+     "70 g cooked rice",
+     "Vegetable poriyal, 100 g, 1 tsp oil",
+     "1 tsp cooking oil",
+     "100 g strained curd (Greek yogurt)"
+    ],
+    "kcal": 590,
+    "proteinG": 31
+   },
+   {
+    "level": 2000,
+    "summary": "Paneer, 40 g rice, poriyal, strained curd",
+    "items": [
+     "80 g paneer",
+     "40 g cooked rice",
+     "Vegetable poriyal, 100 g, 1 tsp oil",
+     "100 g strained curd (Greek yogurt)"
+    ],
+    "kcal": 451,
+    "proteinG": 26
+   }
+  ],
+  "sat.snack": [
+   {
+    "level": 2300,
+    "summary": "Whey, fruit",
+    "items": [
+     "1 scoop whey in water",
+     "1 fruit, about 150 g"
+    ],
+    "kcal": 220,
+    "proteinG": 26
+   },
+   {
+    "level": 2150,
+    "summary": "Whey, fruit",
+    "items": [
+     "1 scoop whey in water",
+     "1 fruit, about 150 g"
+    ],
+    "kcal": 220,
+    "proteinG": 26
+   },
+   {
+    "level": 2000,
+    "summary": "Whey, fruit",
+    "items": [
+     "1 scoop whey in water",
+     "1 fruit, about 150 g"
+    ],
+    "kcal": 220,
+    "proteinG": 26
+   }
+  ],
+  "sat.m3": [
+   {
+    "level": 2300,
+    "summary": "Cheat meal",
+    "items": [
+     "Cheat meal: one plate, eaten slowly"
+    ],
+    "kcal": 900,
+    "proteinG": 25
+   },
+   {
+    "level": 2150,
+    "summary": "Cheat meal",
+    "items": [
+     "Cheat meal: one plate, eaten slowly"
+    ],
+    "kcal": 900,
+    "proteinG": 25
+   },
+   {
+    "level": 2000,
+    "summary": "Cheat meal",
+    "items": [
+     "Cheat meal: one plate, eaten slowly"
+    ],
+    "kcal": 900,
+    "proteinG": 25
+   }
+  ]
+ },
+ "mealDayTotals": {
+  "sun": [
+   {
+    "level": 2300,
+    "kcal": 2320,
+    "proteinG": 159
+   },
+   {
+    "level": 2150,
+    "kcal": 2120,
+    "proteinG": 153
+   },
+   {
+    "level": 2000,
+    "kcal": 2020,
+    "proteinG": 151
+   }
+  ],
+  "mon": [
+   {
+    "level": 2300,
+    "kcal": 2330,
+    "proteinG": 140
+   },
+   {
+    "level": 2150,
+    "kcal": 2170,
+    "proteinG": 134
+   },
+   {
+    "level": 2000,
+    "kcal": 2050,
+    "proteinG": 151
+   }
+  ],
+  "tue": [
+   {
+    "level": 2300,
+    "kcal": 2030,
+    "proteinG": 143
+   },
+   {
+    "level": 2150,
+    "kcal": 2030,
+    "proteinG": 143
+   },
+   {
+    "level": 2000,
+    "kcal": 2030,
+    "proteinG": 143
+   }
+  ],
+  "wed": [
+   {
+    "level": 2300,
+    "kcal": 2290,
+    "proteinG": 157
+   },
+   {
+    "level": 2150,
+    "kcal": 2130,
+    "proteinG": 150
+   },
+   {
+    "level": 2000,
+    "kcal": 2000,
+    "proteinG": 148
+   }
+  ],
+  "thu": [
+   {
+    "level": 2300,
+    "kcal": 2330,
+    "proteinG": 139
+   },
+   {
+    "level": 2150,
+    "kcal": 2160,
+    "proteinG": 134
+   },
+   {
+    "level": 2000,
+    "kcal": 2060,
+    "proteinG": 150
+   }
+  ],
+  "fri": [
+   {
+    "level": 2300,
+    "kcal": 2300,
+    "proteinG": 147
+   },
+   {
+    "level": 2150,
+    "kcal": 2160,
+    "proteinG": 141
+   },
+   {
+    "level": 2000,
+    "kcal": 2000,
+    "proteinG": 135
+   }
+  ],
+  "sat": [
+   {
+    "level": 2300,
+    "kcal": 2590,
+    "proteinG": 130
+   },
+   {
+    "level": 2150,
+    "kcal": 2430,
+    "proteinG": 126
+   },
+   {
+    "level": 2000,
+    "kcal": 2300,
+    "proteinG": 143
+   }
+  ]
+ },
+ "shoppingForTwo": [
+  {
+   "level": 2300,
+   "items": [
+    "Eggs: 30",
+    "Chicken breast: 600 g raw, half for Wednesday, half for Sunday",
+    "Paneer: 700 g",
+    "Soya chunks: 80 g dry",
+    "Green gram: 400 g raw",
+    "Chana: 250 g raw",
+    "Strained curd: 2.1 kg, from about 4.3 kg plain curd",
+    "Milk: about 5.2 litres: Aavin for tea, coffee and oats, 1.4 litres of cow’s milk for bedtime",
+    "Whey: 9 scoops, for you only",
+    "Oats: 190 g",
+    "Peanuts: 100 g",
+    "Pottukadalai (roasted gram): 150 g",
+    "Fruit: 14",
+    "Rice: 550 g raw",
+    "Wheat flour: 950 g",
+    "Batter for 16 idli and 12 dosa",
+    "Vegetables: about 2.5 kg for poriyal and salad, with keerai and lemon on most days"
+   ]
+  },
+  {
+   "level": 2150,
+   "items": [
+    "Eggs: 30",
+    "Chicken breast: 600 g raw, half for Wednesday, half for Sunday",
+    "Paneer: 700 g",
+    "Soya chunks: 80 g dry",
+    "Green gram: 400 g raw",
+    "Chana: 250 g raw",
+    "Strained curd: 2.1 kg, from about 4.3 kg plain curd",
+    "Milk: about 5.2 litres: Aavin for tea, coffee and oats, 1.4 litres of cow’s milk for bedtime",
+    "Whey: 9 scoops, for you only",
+    "Oats: 180 g",
+    "Peanuts: 100 g",
+    "Pottukadalai (roasted gram): 150 g",
+    "Fruit: 14",
+    "Rice: 550 g raw",
+    "Wheat flour: 850 g",
+    "Batter for 14 idli and 11 dosa",
+    "Vegetables: about 2.5 kg for poriyal and salad, with keerai and lemon on most days"
+   ]
+  },
+  {
+   "level": 2000,
+   "items": [
+    "Eggs: 30",
+    "Chicken breast: 600 g raw, half for Wednesday, half for Sunday",
+    "Paneer: 680 g",
+    "Soya chunks: 80 g dry",
+    "Green gram: 400 g raw",
+    "Chana: 250 g raw",
+    "Strained curd: 2.1 kg, from about 4.3 kg plain curd",
+    "Milk: about 5.2 litres: Aavin for tea, coffee and oats, 1.4 litres of cow’s milk for bedtime",
+    "Whey: 12 scoops, for you only",
+    "Oats: 180 g",
+    "Peanuts: 100 g",
+    "Pottukadalai (roasted gram): 150 g",
+    "Fruit: 14",
+    "Rice: 500 g raw",
+    "Wheat flour: 750 g",
+    "Batter for 13 idli and 8 dosa",
+    "Vegetables: about 2.5 kg for poriyal and salad, with keerai and lemon on most days"
+   ]
+  }
+ ],
+ "dietBreak": {
+  "from": "2027-03-22",
+  "to": "2027-04-04",
+  "note": "Add 100 g cooked rice at lunch and 2 chapati at dinner, about 350 kcal more"
+ },
+ "rewards": [
+  {
+   "goodDays": 7,
+   "title": "Movie night at home"
+  },
+  {
+   "goodDays": 14,
+   "title": "Half a day out with family"
+  },
+  {
+   "goodDays": 30,
+   "title": "A guilt-free gaming evening"
+  },
+  {
+   "goodDays": 60,
+   "title": "Family dinner out"
+  },
+  {
+   "goodDays": 100,
+   "title": "A day trip together"
+  },
+  {
+   "goodDays": 150,
+   "title": "New gym shoes"
+  },
+  {
+   "goodDays": 200,
+   "title": "A weekend with no plans at all"
+  },
+  {
+   "goodDays": 250,
+   "title": "Something you have wanted since January"
+  },
+  {
+   "goodDays": 300,
+   "title": "The family trip"
+  }
+ ],
+ "dates": [
+  {
+   "date": "2027-01-04",
+   "title": "Day 1"
+  },
+  {
+   "date": "2027-01-11",
+   "title": "Gym starts, at the starting loads"
+  },
+  {
+   "date": "2027-01-25",
+   "title": "First added weight in the gym"
+  },
+  {
+   "date": "2027-03-22",
+   "title": "Two-week diet break starts"
+  },
+  {
+   "date": "2027-03-31",
+   "title": "Quarter 1 check"
+  },
+  {
+   "date": "2027-04-05",
+   "title": "Diet break over"
+  },
+  {
+   "date": "2027-06-30",
+   "title": "Half-year check"
+  },
+  {
+   "date": "2027-09-30",
+   "title": "Quarter 3 check"
+  },
+  {
+   "date": "2027-12-31",
+   "title": "Yearly review"
+  }
+ ]
+}

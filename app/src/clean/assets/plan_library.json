@@ -1,0 +1,13 @@
+{
+  "start": "2026-12-28",
+  "end": "2027-12-31",
+  "rules": { "goodDayTicks": 3, "busyDayTicks": 3, "runBreaksAfterMissedDays": 2, "minKcalLevel": 2000 },
+  "busyDay": [],
+  "stepGoals": [ { "from": "2026-12-28", "steps": 6000 } ],
+  "quarters": [
+    { "id": "q1", "title": "January to March", "start": "2026-12-28", "end": "2027-03-31", "mustFinish": [] },
+    { "id": "q2", "title": "April to June", "start": "2027-04-01", "end": "2027-06-30", "mustFinish": [] },
+    { "id": "q3", "title": "July to September", "start": "2027-07-01", "end": "2027-09-30", "mustFinish": [] },
+    { "id": "q4", "title": "October to December", "start": "2027-10-01", "end": "2027-12-31", "mustFinish": [] }
+  ]
+}
