@@ -45,6 +45,7 @@ import com.example.buildit.ui.common.LoadViewModel
 import com.example.buildit.ui.common.Loaded
 import com.example.buildit.ui.common.ScrollColumn
 import com.example.buildit.ui.common.Section
+import com.example.buildit.ui.common.SettingsAction
 import com.example.buildit.ui.common.pretty
 import com.example.buildit.ui.common.short
 import java.time.DayOfWeek
@@ -78,7 +79,9 @@ data class GoalsData(
     val weekKey: String,
     val weekGoals: List<GoalEntity>,
     val monthKey: String,
-    val monthGoals: List<GoalEntity>
+    val monthGoals: List<GoalEntity>,
+    /** The first plan day, while it is still ahead. Targets are hidden until then. */
+    val startsOn: LocalDate?
 )
 
 class GoalsViewModel(container: AppContainer) : LoadViewModel<GoalsData>(container) {
@@ -173,7 +176,8 @@ class GoalsViewModel(container: AppContainer) : LoadViewModel<GoalsData>(contain
             total.goodDays, plan.library.rewards, reachedGoal, newReward,
             weightNow, LinkedGoals.recentSteps(stepsFilled), treat,
             ShortGoals.weekKey(today), goals.filter { it.quarterId == ShortGoals.weekKey(today) },
-            ShortGoals.monthKey(today), goals.filter { it.quarterId == ShortGoals.monthKey(today) }
+            ShortGoals.monthKey(today), goals.filter { it.quarterId == ShortGoals.monthKey(today) },
+            plan.start.takeIf { today < it }
         )
     }
 
@@ -214,23 +218,25 @@ class GoalsViewModel(container: AppContainer) : LoadViewModel<GoalsData>(contain
 }
 
 @Composable
-fun GoalsScreen(viewModel: GoalsViewModel, onReviews: () -> Unit) {
+fun GoalsScreen(viewModel: GoalsViewModel, onSettings: () -> Unit = {}, onReviews: () -> Unit) {
     var editing by remember { mutableStateOf<GoalEntity?>(null) }
-    AppScreen(stringResource(R.string.nav_goals)) { padding ->
+    AppScreen(stringResource(R.string.nav_goals), actions = { SettingsAction(onSettings) }) { padding ->
         Loaded(viewModel) { data ->
             ScrollColumn(padding) {
                 data.rewardReached?.let { CelebrationCard(it) { viewModel.dismissReward(data) } }
                 data.treat?.let { Section(stringResource(R.string.treat_heading)) { Text(stringResource(R.string.treat_text, it)) } }
                 Button(onClick = onReviews, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.reviews)) }
+                val started = data.startsOn == null
+                data.startsOn?.let { Text(stringResource(R.string.numbers_from, it.pretty())) }
                 // A plan without targets shows no empty cards.
-                if (data.week.isNotEmpty()) Section(stringResource(R.string.week_targets, data.weekEnd.short())) { data.week.forEach { TargetRow(it) } }
-                data.half?.takeIf { data.halfLines.isNotEmpty() }?.let { half ->
+                if (started && data.week.isNotEmpty()) Section(stringResource(R.string.week_targets, data.weekEnd.short())) { data.week.forEach { TargetRow(it) } }
+                data.half?.takeIf { started && data.halfLines.isNotEmpty() }?.let { half ->
                     Section(stringResource(if (half.firstHalf) R.string.first_half else R.string.second_half, data.plan.end.year)) {
                         Text(stringResource(R.string.days_left, data.daysLeftInHalf, half.end.pretty()), style = MaterialTheme.typography.bodySmall)
                         data.halfLines.forEach { TargetRow(it) }
                     }
                 }
-                data.quarter?.takeIf { data.quarterLines.isNotEmpty() }?.let { quarter ->
+                data.quarter?.takeIf { started && data.quarterLines.isNotEmpty() }?.let { quarter ->
                     Section(quarter.title) {
                         Text(stringResource(R.string.days_left, data.daysLeftInQuarter, quarter.end.pretty()), style = MaterialTheme.typography.bodySmall)
                         data.quarterLines.forEach { TargetRow(it) }
@@ -251,7 +257,7 @@ fun GoalsScreen(viewModel: GoalsViewModel, onReviews: () -> Unit) {
                         }
                     }
                 }
-                if (data.year.isNotEmpty()) Section(stringResource(R.string.whole_year, data.plan.title)) { data.year.forEach { TargetRow(it, showPace = it.pace == Pace.Done) } }
+                if (started && data.year.isNotEmpty()) Section(stringResource(R.string.whole_year, data.plan.title)) { data.year.forEach { TargetRow(it, showPace = it.pace == Pace.Done) } }
                 if (data.rewards.isNotEmpty()) {
                     Section(stringResource(R.string.rewards)) {
                         data.rewards.forEach { reward ->

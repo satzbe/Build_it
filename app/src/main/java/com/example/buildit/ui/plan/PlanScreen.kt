@@ -45,6 +45,7 @@ import com.example.buildit.ui.common.LoadViewModel
 import com.example.buildit.ui.common.Loaded
 import com.example.buildit.ui.common.NumberField
 import com.example.buildit.ui.common.PeriodHeader
+import com.example.buildit.ui.common.SettingsAction
 import com.example.buildit.ui.common.TimeField
 import com.example.buildit.ui.common.short
 import java.time.DayOfWeek
@@ -86,11 +87,11 @@ internal data class Editing(val day: DayData, val task: PlannedTask?, val blocks
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun PlanScreen(viewModel: PlanViewModel, onPrep: () -> Unit, onTimeOff: () -> Unit, onYears: () -> Unit, onMyWeek: () -> Unit, onCustomise: () -> Unit, onFreeTime: () -> Unit = {}) {
+fun PlanScreen(viewModel: PlanViewModel, onPrep: () -> Unit, onTimeOff: () -> Unit, onYears: () -> Unit, onMyWeek: () -> Unit, onCustomise: () -> Unit, onFreeTime: () -> Unit = {}, onSettings: () -> Unit = {}) {
     var editing by remember { mutableStateOf<Editing?>(null) }
     var restoring by remember { mutableStateOf(false) }
 
-    AppScreen(stringResource(R.string.nav_plan)) { padding ->
+    AppScreen(stringResource(R.string.nav_plan), actions = { SettingsAction(onSettings) }) { padding ->
         Loaded(viewModel) { week ->
             LazyColumn(
                 Modifier.fillMaxSize().padding(padding),

@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -14,6 +15,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -50,6 +52,8 @@ import com.example.buildit.ui.common.Loaded
 import com.example.buildit.ui.common.PeriodHeader
 import com.example.buildit.ui.common.ScrollColumn
 import com.example.buildit.ui.common.Section
+import com.example.buildit.ui.common.SettingsAction
+import com.example.buildit.ui.common.pretty
 import com.example.buildit.ui.common.short
 import com.example.buildit.ui.today.KolamLoop
 import java.time.DayOfWeek
@@ -84,7 +88,9 @@ data class ProgressData(
     val note: String? = null,
     val spendingPaise: Long? = null,
     val dayFiles: List<AttachedFile> = emptyList(),
-    val health: HealthDay? = null
+    val health: HealthDay? = null,
+    /** The first plan day, while it is still ahead. Totals are hidden until then. */
+    val startsOn: LocalDate? = null
 )
 
 class ProgressViewModel(container: AppContainer) : LoadViewModel<ProgressData>(container) {
@@ -137,7 +143,8 @@ class ProgressViewModel(container: AppContainer) : LoadViewModel<ProgressData>(c
             note = dayData?.log?.note,
             spendingPaise = dayData?.log?.unplannedSpending,
             dayFiles = journal?.filesFor(null).orEmpty(),
-            health = dayData?.health
+            health = dayData?.health,
+            startsOn = first.takeIf { today < it }
         )
     }
 
@@ -168,8 +175,12 @@ class ProgressViewModel(container: AppContainer) : LoadViewModel<ProgressData>(c
 }
 
 @Composable
-fun ProgressScreen(viewModel: ProgressViewModel, onMoney: () -> Unit = {}) {
-    AppScreen(stringResource(R.string.nav_progress)) { padding ->
+fun ProgressScreen(viewModel: ProgressViewModel, onSettings: () -> Unit = {}, onMoney: () -> Unit = {}) {
+    val actions: @Composable RowScope.() -> Unit = {
+        TextButton(onClick = onMoney) { Text(stringResource(R.string.money)) }
+        SettingsAction(onSettings)
+    }
+    AppScreen(stringResource(R.string.nav_progress), actions = actions) { padding ->
         Loaded(viewModel) { data ->
             ScrollColumn(padding) {
                 Choices(
@@ -201,9 +212,11 @@ fun ProgressScreen(viewModel: ProgressViewModel, onMoney: () -> Unit = {}) {
                     }
                     Span.YEAR -> YearKolam(data.facts, data.now.goodDays, data.start.year)
                 }
-                if (data.span != Span.DAY) Totals(data)
-                if (data.span == Span.MONTH || data.span == Span.QUARTER || data.span == Span.YEAR) WeightSection(data)
-                if (data.span == Span.MONTH) StepsSection(data.facts)
+                data.startsOn?.let { Text(stringResource(R.string.numbers_from, it.pretty())) }
+                val started = data.startsOn == null
+                if (started && data.span != Span.DAY) Totals(data)
+                if (started && (data.span == Span.MONTH || data.span == Span.QUARTER || data.span == Span.YEAR)) WeightSection(data)
+                if (started && data.span == Span.MONTH) StepsSection(data.facts)
                 Section(stringResource(R.string.money)) {
                     Text(stringResource(R.string.money_card))
                     Button(onClick = onMoney, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.open_money)) }

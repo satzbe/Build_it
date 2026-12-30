@@ -45,7 +45,7 @@ fun DaySection(data: ProgressData) {
         DayLine(stringResource(R.string.weight_label), fact.weight?.let { stringResource(R.string.kg_value, it) } ?: none)
         DayLine(stringResource(R.string.waist_label), fact.waist?.let { stringResource(R.string.inch_value, it) } ?: none)
         DayLine(stringResource(R.string.steps_label), fact.steps?.toString() ?: none)
-        DayLine(stringResource(R.string.water_label), fact.waterGlasses?.let { stringResource(R.string.glasses_value, it) } ?: none)
+        DayLine(stringResource(R.string.water_label), fact.waterGlasses?.let { stringResource(R.string.ml_value, com.example.buildit.domain.WaterGoal.ml(it)) } ?: none)
         DayLine(stringResource(R.string.sleep_label), fact.sleepHours?.let { stringResource(R.string.hours_value, "%.1f".format(it)) } ?: none)
         data.health?.let { health ->
             DayLine(stringResource(R.string.distance_label), health.distanceM?.let { stringResource(R.string.km_value, it / 1000) } ?: none)

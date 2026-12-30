@@ -2,6 +2,9 @@
 
 Completed changes, newest first. Add a line in the same job as the change.
 
+## 30 December 2026
+- Version 1.7: how-it-works page, "See day 1", tasks higher on Today, water goal in ml, sleep by bed and wake time, suggestions from age, height, weight and activity, and set-up from one file.
+
 ## 29 December 2026
 - Version 1.6: Health Connect (read only) with automatic training ticks. Database version 4. Android build plugin 8.9.3, which also fixed lint and the release build.
 - Version 1.5: long day notes, a note per task, attached files, copy or share the day; alarm-style reminders and a sound picker; greeting by time of day; quarter view. Fixed "1 good days", the cut tab label at large text, and the wording of late reminders.

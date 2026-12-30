@@ -27,7 +27,7 @@ A backup of this folder from before the cleanup is `../Buildit-backup-2026-12-29
 Not a developer. Write plain English and say exactly what to click. Never say something works unless you built or tested it.
 
 ## Rules that are easy to break
-- **No Git commands.** `android-studio-prompts.md` says to turn on Git. That is out of date; the rules win.
+- **Git only when the user asks.** Publish to `https://github.com/satzbe/Build_it`, branch `master`.
 - Read only the first 3 lines of `app/src/main/assets/plan_days.json`. It is about 620 KB.
 - Never invent or rewrite plan content.
 - Never put names, weights, money, notes or keys into code, logs or these documents.
@@ -80,7 +80,7 @@ You are taking over the Android app "Build it" in this folder. You have no chat 
 Read AGENT_HANDOFF.md first and follow its reading order. The rules in app/AGENTS.md win.
 Then tell me in plain English: where the app stands, and which one item you will do next.
 Wait for my OK before you change anything.
-I am not a developer. Tell me exactly what to click. Do not use Git.
+I am not a developer. Tell me exactly what to click. Use Git only if I ask.
 Never say something works unless you built or tested it.
 When you finish, update PROGRESS.md and TESTING.md.
 ```

@@ -6,7 +6,7 @@ Read in this order before any work:
 3. `AGENT_HANDOFF.md`: how to take over, commands and known traps.
 4. `PROGRESS.md`: status and the next action.
 
-Do not use Git. Do not open all of `app/src/main/assets/plan_days.json`; read only its first 3 lines.
+Use Git only when the user asks. The published repository is `https://github.com/satzbe/Build_it`, branch `master`. Never create a repository under `SathishKumarRNLT`. Never commit a personal setup file or backup. Do not open all of `app/src/main/assets/plan_days.json`; read only its first 3 lines.
 
 ## Engineering principles
 1. Keep it simple. Readable code beats clever abstraction.

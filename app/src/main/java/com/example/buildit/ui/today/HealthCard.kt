@@ -1,6 +1,9 @@
 package com.example.buildit.ui.today
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -16,6 +19,9 @@ import com.example.buildit.R
 import com.example.buildit.domain.ExerciseKind
 import com.example.buildit.domain.ExerciseMatch
 import com.example.buildit.domain.HealthType
+import com.example.buildit.domain.SleepSpan
+import com.example.buildit.domain.WaterGoal
+import com.example.buildit.ui.common.TimeField
 import com.example.buildit.ui.common.NumberDialog
 import com.example.buildit.ui.common.Section
 
@@ -29,6 +35,7 @@ internal fun HealthCard(state: TodayUiState.Content, viewModel: TodayViewModel) 
     val health = state.health
     val canEdit = state.canEdit && state.date <= state.today
     var typing by rememberSaveable(state.date.toString()) { mutableStateOf(false) }
+    var timing by rememberSaveable(state.date.toString()) { mutableStateOf(false) }
 
     /** What an empty value means: nothing typed, no permission for it, or nothing recorded. */
     @Composable
@@ -54,9 +61,12 @@ internal fun HealthCard(state: TodayUiState.Content, viewModel: TodayViewModel) 
     }
 
     val water = log?.waterGlasses
-    row(stringResource(R.string.water_label), water?.toString(), null, stringResource(R.string.glasses_value, state.settings.waterGoalGlasses), 1f) {
-        viewModel.setWater((water ?: 0) + it)
-    }
+    val waterGoal = state.settings.waterGoal(state.latestWeightKg)
+    row(
+        stringResource(R.string.water_label), water?.let { stringResource(R.string.ml_value, WaterGoal.ml(it)) }, null,
+        stringResource(R.string.ml_value, WaterGoal.ml(waterGoal)), 1f
+    ) { viewModel.setWater((water ?: 0) + it) }
+    Text(stringResource(R.string.glass_hint, WaterGoal.GLASS_ML), style = MaterialTheme.typography.bodySmall)
     val steps = log?.steps ?: health?.steps?.toInt()
     row(stringResource(R.string.steps_label), steps?.toString(), HealthType.STEPS, state.stepGoal?.toString(), 500f) {
         viewModel.setSteps((steps ?: 0) + it * 500)
@@ -71,6 +81,17 @@ internal fun HealthCard(state: TodayUiState.Content, viewModel: TodayViewModel) 
         stringResource(R.string.hours_value, "%.1f".format(state.settings.sleepGoalHours)), 0.5f
     ) { viewModel.setSleep(if (sleep == null) state.settings.sleepGoalHours else sleep + it * 0.5f) }
     source(log?.sleepHours, health?.sleepHours)
+    if (canEdit) {
+        val bed = state.settings.bedTime
+        val wake = state.settings.wakeTime
+        if (sleep == null && bed != null && wake != null) {
+            TextButton(onClick = { viewModel.setSleepTimes(bed, wake) }, modifier = Modifier.heightIn(min = 48.dp)) {
+                Text(stringResource(R.string.sleep_same, bed, wake))
+            }
+        }
+        TextButton(onClick = { timing = true }, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.sleep_enter_times)) }
+    }
+    if (timing) SleepDialog(state.settings.bedTime ?: "23:00", state.settings.wakeTime ?: "07:00", { timing = false }, viewModel::setSleepTimes)
 
     if (state.healthTypes.isNotEmpty()) {
         val weight = state.latestWeightKg?.let { stringResource(R.string.kg_value, it) } ?: missing(HealthType.WEIGHT)
@@ -96,4 +117,24 @@ internal fun HealthCard(state: TodayUiState.Content, viewModel: TodayViewModel) 
     if (typing) {
         NumberDialog(stringResource(R.string.steps_label), (steps ?: 0).toString(), { typing = false }) { viewModel.setSteps(it.toInt()) }
     }
+}
+
+/** Two times are easier to remember than a number of hours. */
+@Composable
+private fun SleepDialog(usualBed: String, usualWake: String, onDismiss: () -> Unit, onSave: (String, String) -> Unit) {
+    var bed by rememberSaveable { mutableStateOf(usualBed) }
+    var wake by rememberSaveable { mutableStateOf(usualWake) }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.sleep_label)) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                TimeField(stringResource(R.string.went_to_bed), bed) { bed = it }
+                TimeField(stringResource(R.string.woke_up), wake) { wake = it }
+                Text(stringResource(R.string.hours_value, "%.1f".format(SleepSpan.hours(bed, wake))))
+            }
+        },
+        confirmButton = { TextButton(onClick = { onSave(bed, wake); onDismiss() }) { Text(stringResource(R.string.save)) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } }
+    )
 }

@@ -9,7 +9,9 @@ import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.example.buildit.domain.ActivityLevel
 import com.example.buildit.domain.ReminderStyle
+import com.example.buildit.domain.WaterGoal
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -34,9 +36,26 @@ data class UserSettings(
     val lastBackupDate: String? = null,
     val waterGoalGlasses: Int = 8,
     val sleepGoalHours: Float = 7.5f,
-    val showCalories: Boolean = true
+    val showCalories: Boolean = true,
+    /** Null when not said. Used only to suggest a water goal. */
+    val male: Boolean? = null,
+    /** Null for settings saved before the suggestion existed. */
+    val waterGoalManual: Boolean? = null,
+    /** The last bed and wake times entered, offered again the next day. */
+    val bedTime: String? = null,
+    val wakeTime: String? = null,
+    /** Used only for suggestions. */
+    val age: Int? = null,
+    val heightCm: Int? = null,
+    val activity: String? = null
 ) {
     val reminders: ReminderStyle get() = ReminderStyle.of(reminderStyle)
+
+    private val waterChosen: Boolean get() = waterGoalManual ?: (waterGoalGlasses != 8)
+
+    /** The goal in glasses: the user's own, or else the suggestion for [weightKg]. */
+    fun waterGoal(weightKg: Float?): Int =
+        if (waterChosen) waterGoalGlasses else WaterGoal.suggestedGlasses(male, weightKg ?: startWeightKg, ActivityLevel.of(activity))
 
     /** Gentle nudge: 14 days since the last backup, or since first use if there is none. */
     fun backupDue(today: LocalDate): Boolean {
@@ -60,6 +79,13 @@ class UserSettingsRepository(private val context: Context) {
         val WATER_GOAL = intPreferencesKey("water_goal_glasses")
         val SLEEP_GOAL = floatPreferencesKey("sleep_goal_hours")
         val SHOW_CALORIES = booleanPreferencesKey("show_calories")
+        val MALE = booleanPreferencesKey("male")
+        val WATER_GOAL_MANUAL = booleanPreferencesKey("water_goal_manual")
+        val BED_TIME = stringPreferencesKey("bed_time")
+        val WAKE_TIME = stringPreferencesKey("wake_time")
+        val AGE = intPreferencesKey("age")
+        val HEIGHT = intPreferencesKey("height_cm")
+        val ACTIVITY = stringPreferencesKey("activity")
     }
 
     val settings: Flow<UserSettings> = context.userDataStore.data.map(::read)
@@ -86,6 +112,13 @@ class UserSettingsRepository(private val context: Context) {
             put(Keys.WATER_GOAL, new.waterGoalGlasses)
             put(Keys.SLEEP_GOAL, new.sleepGoalHours)
             put(Keys.SHOW_CALORIES, new.showCalories)
+            put(Keys.MALE, new.male)
+            put(Keys.WATER_GOAL_MANUAL, new.waterGoalManual)
+            put(Keys.BED_TIME, new.bedTime)
+            put(Keys.WAKE_TIME, new.wakeTime)
+            put(Keys.AGE, new.age)
+            put(Keys.HEIGHT, new.heightCm)
+            put(Keys.ACTIVITY, new.activity)
         }
     }
 
@@ -102,6 +135,13 @@ class UserSettingsRepository(private val context: Context) {
         lastBackupDate = prefs[Keys.LAST_BACKUP],
         waterGoalGlasses = prefs[Keys.WATER_GOAL] ?: 8,
         sleepGoalHours = prefs[Keys.SLEEP_GOAL] ?: 7.5f,
-        showCalories = prefs[Keys.SHOW_CALORIES] ?: true
+        showCalories = prefs[Keys.SHOW_CALORIES] ?: true,
+        male = prefs[Keys.MALE],
+        waterGoalManual = prefs[Keys.WATER_GOAL_MANUAL],
+        bedTime = prefs[Keys.BED_TIME],
+        wakeTime = prefs[Keys.WAKE_TIME],
+        age = prefs[Keys.AGE],
+        heightCm = prefs[Keys.HEIGHT],
+        activity = prefs[Keys.ACTIVITY]
     )
 }

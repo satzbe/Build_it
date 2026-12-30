@@ -2,7 +2,7 @@
 
 **Turn a year-long plan into a few taps a day.**
 
-**[Download the app (version 1.6, 34 MB)](https://github.com/satzbe/Build_it/raw/master/releases/BuildIt-1.6.apk)** for Android 14 or newer. It has your own plan inside. This repository is private, so sign in to GitHub as satzbe to download it. See [how to install it](#install-it-on-a-phone).
+**[Download the app (version 1.7, 35 MB)](https://github.com/satzbe/Build_it/raw/master/releases/BuildIt-1.7.apk)** for Android 14 or newer. It has your own plan inside. This repository is public. See [how to install it](#install-it-on-a-phone).
 
 ## Why it exists
 
@@ -37,11 +37,19 @@ Not made yet: an AI coach.
 
 ## Install it on a phone
 
-1. On the phone, [download BuildIt-1.6.apk](https://github.com/satzbe/Build_it/raw/master/releases/BuildIt-1.6.apk).
+1. On the phone, [download BuildIt-1.7.apk](https://github.com/satzbe/Build_it/raw/master/releases/BuildIt-1.7.apk).
 2. Open the file and tap **Install**. If the phone asks, allow installs from your browser.
 3. If reminders do not arrive, open **Settings > Reminders not arriving?** in the app.
 
 To update, install the new version over the old one. Uninstalling deletes your data.
+
+## Set up in one go
+
+1. In an app that is already set up, open **Settings > Backup > Save backup**.
+2. Copy the file to the new phone, for example to **Downloads**.
+3. Install [BuildIt-1.7-empty.apk](releases/BuildIt-1.7-empty.apk). On the first screen tap **I have a setup file**, choose the file, then **Load**.
+
+Loading replaces everything in the app. The file holds your health and money entries, so never add it to this repository.
 
 ## Build it from the code
 

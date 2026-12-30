@@ -64,6 +64,7 @@ import com.example.buildit.ui.goals.GoalsViewModel
 import com.example.buildit.ui.money.MoneyScreen
 import com.example.buildit.ui.money.MoneyViewModel
 import com.example.buildit.ui.onboarding.FirstLaunchScreen
+import com.example.buildit.ui.onboarding.SetupFileButton
 import com.example.buildit.ui.plan.CustomiseScreen
 import com.example.buildit.ui.plan.CustomiseViewModel
 import com.example.buildit.ui.plan.FreeTimeScreen
@@ -115,7 +116,10 @@ class MainActivity : ComponentActivity() {
                         current.onboardingDone -> BuildItApp(container, current)
                         else -> {
                             val scope = rememberCoroutineScope()
-                            FirstLaunchScreen(Modifier.safeDrawingPadding()) { change -> scope.launch { container.settings.update(change) } }
+                            val backup = containerViewModel("setup") { SettingsViewModel(container) }
+                            FirstLaunchScreen(Modifier.safeDrawingPadding(), setupFile = { SetupFileButton(backup) }) { change ->
+                                scope.launch { container.settings.update(change) }
+                            }
                         }
                     }
                 }
@@ -188,12 +192,12 @@ private fun BuildItApp(container: AppContainer, settings: UserSettings) {
                     containerViewModel { PlanViewModel(container) },
                     onPrep = { nav.navigate("prep") }, onTimeOff = { nav.navigate("timeoff") }, onYears = { nav.navigate("years") },
                     onMyWeek = { nav.navigate("myweek") }, onCustomise = { nav.navigate("customise") },
-                    onFreeTime = { nav.navigate("freetime") }
+                    onFreeTime = { nav.navigate("freetime") }, onSettings = { nav.navigate("settings") }
                 )
             }
-            composable("progress") { ProgressScreen(containerViewModel { ProgressViewModel(container) }) { nav.navigate("money") } }
+            composable("progress") { ProgressScreen(containerViewModel { ProgressViewModel(container) }, { nav.navigate("settings") }) { nav.navigate("money") } }
             composable("money") { MoneyScreen(containerViewModel { MoneyViewModel(container) }, back) }
-            composable("goals") { GoalsScreen(containerViewModel { GoalsViewModel(container) }) { nav.navigate("reviews") } }
+            composable("goals") { GoalsScreen(containerViewModel { GoalsViewModel(container) }, { nav.navigate("settings") }) { nav.navigate("reviews") } }
             composable("settings") {
                 SettingsScreen(
                     containerViewModel { SettingsViewModel(container) }, back,
@@ -227,7 +231,7 @@ private fun TabLabel(text: String) {
     }
 }
 
-/** Asked after the first tick, never at launch. */
+/** A card on Today until answered. Android's own permission window opens only when the user says yes. */
 @Composable
 private fun NotificationPrompt(container: AppContainer) {
     val scope = rememberCoroutineScope()

@@ -50,7 +50,7 @@ Status, architecture, roadmap, tests and handoff steps are in the project's top 
 ## Privacy and safety
 - Health, money and notes stay on the phone. Never log them. `android:allowBackup="false"`.
 - No keys or secrets in code.
-- Do not use Git: no init, commits, remotes or pushes. The project stays on this computer.
+- Use Git only when the user asks. The published repository is `https://github.com/satzbe/Build_it`, branch `master`. Never create a repository under `SathishKumarRNLT`. Never commit a personal setup file or backup.
 - Not medical advice. For chest pain, fainting or breathlessness that does not settle with rest, always show: "Stop and see a doctor the same day."
 
 ## How to work

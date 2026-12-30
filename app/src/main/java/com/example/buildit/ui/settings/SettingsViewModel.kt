@@ -27,9 +27,15 @@ sealed interface BackupState {
 class SettingsViewModel(container: AppContainer) : LoadViewModel<UserSettings>(container) {
     val backup = MutableStateFlow<BackupState>(BackupState.Idle)
 
+    /** The latest weight, for the suggested water goal. */
+    val weightKg = MutableStateFlow<Float?>(null)
+
     init { start() }
 
-    override suspend fun load(): UserSettings = container.settings.current()
+    override suspend fun load(): UserSettings {
+        weightKg.value = container.repository.lastWeight(container.repository.today().plusDays(1))
+        return container.settings.current()
+    }
 
     fun update(reschedule: Boolean = false, change: (UserSettings) -> UserSettings) = write {
         container.settings.update(change)

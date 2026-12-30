@@ -24,7 +24,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.buildit.R
 import com.example.buildit.data.UserSettings
+import com.example.buildit.domain.ActivityLevel
 import com.example.buildit.domain.ReminderStyle
+import com.example.buildit.domain.WaterGoal
 import com.example.buildit.reminders.Notifications
 import com.example.buildit.ui.common.AppScreen
 import com.example.buildit.ui.common.Choices
@@ -70,24 +72,59 @@ private fun BodySection(settings: UserSettings, viewModel: SettingsViewModel) = 
     var start by rememberSaveable { mutableStateOf(settings.startWeightKg?.toString().orEmpty()) }
     var goal by rememberSaveable { mutableStateOf(settings.goalWeightKg?.toString().orEmpty()) }
     var saved by rememberSaveable { mutableStateOf(false) }
+    var years by rememberSaveable { mutableStateOf(settings.age?.toString().orEmpty()) }
+    var tall by rememberSaveable { mutableStateOf(settings.heightCm?.toString().orEmpty()) }
     NumberField(stringResource(R.string.start_weight), start, { start = it; saved = false })
     NumberField(stringResource(R.string.goal_weight), goal, { goal = it; saved = false })
+    NumberField(stringResource(R.string.age_label), years, { years = it; saved = false })
+    NumberField(stringResource(R.string.height_label), tall, { tall = it; saved = false })
     Button(onClick = {
-        viewModel.update { it.copy(startWeightKg = weight(start), goalWeightKg = weight(goal)) }
+        viewModel.update { it.copy(startWeightKg = weight(start), goalWeightKg = weight(goal), age = age(years), heightCm = height(tall)) }
         saved = true
     }, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.save)) }
     if (saved) Text(stringResource(R.string.settings_saved), color = MaterialTheme.colorScheme.primary)
     DateField(stringResource(R.string.goal_date), settings.goalDate?.let { runCatching { LocalDate.parse(it) }.getOrNull() }) { date ->
         viewModel.update { it.copy(goalDate = date.toString()) }
     }
+    Text(stringResource(R.string.sex_label), style = MaterialTheme.typography.titleSmall)
+    SexChoices(settings.male) { male -> viewModel.update { it.copy(male = male) } }
+    ActivityChoices(ActivityLevel.of(settings.activity)) { level -> viewModel.update { it.copy(activity = level.key) } }
     Text(stringResource(R.string.water_goal), style = MaterialTheme.typography.titleSmall)
-    Choices(listOf(6, 8, 10, 12).map { it to it.toString() }, settings.waterGoalGlasses) { glasses -> viewModel.update { it.copy(waterGoalGlasses = glasses) } }
+    val weightNow by viewModel.weightKg.collectAsState()
+    val suggested = WaterGoal.suggestedGlasses(settings.male, weightNow ?: settings.startWeightKg, ActivityLevel.of(settings.activity))
+    val current = settings.waterGoal(weightNow)
+    // 0 stands for "use the suggestion".
+    val own = current.takeIf { settings.waterGoal(null) == settings.waterGoalGlasses && settings.waterGoalManual != false } ?: 0
+    Choices(
+        listOf(0 to stringResource(R.string.water_suggested, WaterGoal.ml(suggested))) +
+            listOf(6, 8, 10, 12).map { it to stringResource(R.string.ml_value, WaterGoal.ml(it)) },
+        own
+    ) { glasses ->
+        viewModel.update {
+            if (glasses == 0) it.copy(waterGoalManual = false) else it.copy(waterGoalGlasses = glasses, waterGoalManual = true)
+        }
+    }
+    Text(stringResource(R.string.water_explain), style = MaterialTheme.typography.bodySmall)
     Text(stringResource(R.string.sleep_goal), style = MaterialTheme.typography.titleSmall)
     Choices(listOf(7f, 7.5f, 8f, 8.5f).map { it to it.toString() }, settings.sleepGoalHours) { hours -> viewModel.update { it.copy(sleepGoalHours = hours) } }
     Text(stringResource(R.string.show_calories), style = MaterialTheme.typography.titleSmall)
     Choices(listOf(true to stringResource(R.string.yes), false to stringResource(R.string.no)), settings.showCalories) { show -> viewModel.update { it.copy(showCalories = show) } }
+    val latest by viewModel.weightKg.collectAsState()
+    SuggestionText(settings.male, settings.age, settings.heightCm, latest ?: settings.startWeightKg, settings.goalWeightKg, ActivityLevel.of(settings.activity))
     Text(stringResource(R.string.calorie_level), style = MaterialTheme.typography.titleSmall)
     Choices(listOf(2300, 2150, 2000).map { it to it.toString() }, settings.kcalLevel) { level -> viewModel.update { it.copy(kcalLevel = level) } }
+}
+
+@Composable
+internal fun SexChoices(male: Boolean?, onSelect: (Boolean?) -> Unit) {
+    Choices(
+        listOf(
+            "m" to stringResource(R.string.sex_male),
+            "f" to stringResource(R.string.sex_female),
+            "" to stringResource(R.string.sex_unsaid)
+        ),
+        when (male) { true -> "m"; false -> "f"; null -> "" }
+    ) { onSelect(when (it) { "m" -> true; "f" -> false; else -> null }) }
 }
 
 /** Empty or impossible weights are stored as "not set". */

@@ -1,6 +1,8 @@
 package com.example.buildit
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.assertIsNotDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -91,14 +93,8 @@ class TodayScreenTest {
             val current = content()
             current != null && current.date == LocalDate.parse(date)
         }
-        val current = content()!!
-        val headerCount = 6 +
-            (if (current.isWarmup) 1 else 0) +
-            (if (current.justBecameGoodDay && current.isGoodDay) 1 else 0) +
-            (if (!current.canEdit) 1 else 0)
-        val lastIndex = headerCount + current.tasks.size - 1
         composeRule.onNodeWithTag(TAG_TASK_LIST)
-            .performScrollToIndex((headerCount + index + 2).coerceAtMost(lastIndex))
+            .performScrollToNode(hasTestTag("${TAG_TICK_CIRCLE}_$taskId"))
         composeRule.waitForIdle()
         composeRule.onNodeWithTag("${TAG_TICK_CIRCLE}_$taskId").performClick()
         try {

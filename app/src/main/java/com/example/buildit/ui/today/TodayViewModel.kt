@@ -26,6 +26,7 @@ import com.example.buildit.domain.ReviewPeriod
 import com.example.buildit.domain.ReviewSchedule
 import com.example.buildit.domain.ReviewType
 import com.example.buildit.domain.ShortGoals
+import com.example.buildit.domain.SleepSpan
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -96,7 +97,9 @@ sealed interface TodayUiState {
         val alarmTaskIds: Set<String>,
         val health: HealthDay?,
         val healthTypes: Set<HealthType>,
-        val latestWeightKg: Float?
+        val latestWeightKg: Float?,
+        /** Unticked tasks whose time ended before the one shown as "Now". */
+        val earlierOpen: Int
     ) : TodayUiState
     data object Error : TodayUiState
 }
@@ -248,6 +251,12 @@ class TodayViewModel(
 
     fun setSleep(hours: Float) = write { state -> repository.updateLog(state.date) { it.copy(sleepHours = hours.coerceIn(0f, 16f)) } }
 
+    /** Saves the night's hours and remembers the two times for tomorrow. */
+    fun setSleepTimes(bed: String, wake: String) {
+        setSleep(SleepSpan.hours(bed, wake))
+        viewModelScope.launch { container.settings.update { it.copy(bedTime = bed, wakeTime = wake) } }
+    }
+
     fun addUnplannedSpending(paise: Long) = write { state ->
         repository.updateLog(state.date) { it.copy(unplannedSpending = (it.unplannedSpending ?: 0L) + paise) }
     }
@@ -338,7 +347,8 @@ class TodayViewModel(
             alarmTaskIds = repository.extras.alarmTasks(),
             health = day.health,
             healthTypes = container.health.granted(),
-            latestWeightKg = repository.lastWeight(date.plusDays(1))
+            latestWeightKg = repository.lastWeight(date.plusDays(1)),
+            earlierOpen = if (date == today && current != null) open.indexOf(current) else 0
         )
     }
 

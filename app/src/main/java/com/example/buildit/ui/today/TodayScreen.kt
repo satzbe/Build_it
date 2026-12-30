@@ -168,9 +168,9 @@ fun TodayScreen(
                     Text(stringResource(R.string.error_message))
                 }
             }
-            is TodayUiState.Empty -> TodayEmptyState(current, innerPadding, viewModel, onCard)
+            is TodayUiState.Empty -> TodayEmptyState(current, innerPadding, viewModel, onCard, notificationPrompt)
             is TodayUiState.Content -> Column(Modifier.padding(innerPadding)) {
-                if (current.ticks.isNotEmpty()) notificationPrompt?.invoke()
+                notificationPrompt?.invoke()
                 // Above the list, so it is seen wherever the sixth tick was made.
                 if (current.justBecameGoodDay && current.isGoodDay) GoodDayBanner()
                 val refreshing by viewModel.refreshing.collectAsState()
@@ -187,7 +187,8 @@ private fun TodayEmptyState(
     state: TodayUiState.Empty,
     padding: androidx.compose.foundation.layout.PaddingValues,
     viewModel: TodayViewModel,
-    onCard: (TodayCard) -> Unit
+    onCard: (TodayCard) -> Unit,
+    notificationPrompt: (@Composable () -> Unit)?
 ) {
     Column(
         modifier = Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(16.dp),
@@ -203,6 +204,13 @@ private fun TodayEmptyState(
             else -> stringResource(R.string.countdown_to_start, state.daysUntilStart)
         }
         Text(text, style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
+        state.daysUntilStart?.let { days ->
+            Text(stringResource(R.string.before_start_hint), textAlign = TextAlign.Center)
+            Button(onClick = { viewModel.selectDate(state.date.plusDays(days)) }, modifier = Modifier.heightIn(min = 48.dp)) {
+                Text(stringResource(R.string.see_day_one))
+            }
+        }
+        notificationPrompt?.invoke()
         state.card?.let { ActionCard(it, onCard) }
     }
 }
@@ -286,9 +294,6 @@ private fun TodayContent(
             }
         }
         item { DayActions(state, viewModel) }
-        item { HealthCard(state, viewModel) }
-        item(key = "notes/${state.date}") { DayNotesCard(state, viewModel) }
-
         if (!state.canEdit) {
             item {
                 Text(
@@ -322,6 +327,10 @@ private fun TodayContent(
                 extras = { TaskExtras(task, state, viewModel) }
             )
         }
+
+        // Below the tasks: ticking is the everyday job, these are extras.
+        item { HealthCard(state, viewModel) }
+        item(key = "notes/${state.date}") { DayNotesCard(state, viewModel) }
     }
 }
 
@@ -446,6 +455,9 @@ private fun NowCard(state: TodayUiState.Content, viewModel: TodayViewModel) {
     ) {
         Column(Modifier.fillMaxWidth().padding(16.dp)) {
             Text(stringResource(R.string.now_label), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+            if (state.earlierOpen > 0) {
+                Text(stringResource(R.string.earlier_open, state.earlierOpen), style = MaterialTheme.typography.bodySmall)
+            }
             if (nowTask == null) {
                 Spacer(Modifier.height(8.dp))
                 Text(
@@ -480,6 +492,7 @@ private fun NowCard(state: TodayUiState.Content, viewModel: TodayViewModel) {
                     }
                 }
             }
+                Text(stringResource(R.string.differently_hint), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.bodySmall)
         }
     }
 }
